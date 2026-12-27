@@ -1,0 +1,8 @@
+Title: Trivial spectral coefficients and Giuga numbers: must n be squarefree?
+
+Author: Walter A. Kehowski
+
+Abstract:
+The spectral basis of the ring of integers modulo n consists of the primitive idempotents s_i = a_i h_i, where h_i is n divided by the i-th prime-power component of n and a_i is the inverse of h_i modulo that component. If every coefficient a_i equals 1 and n is squarefree, then n is a Giuga number, and conversely. This note asks whether the condition "every a_i equals 1" forces n to be squarefree. Neither a proof nor a counterexample is found. The condition is shown to be equivalent to a Giuga sequence whose terms are pairwise coprime prime powers, and an exhaustive computer search shows that a non-squarefree example must have at least nine distinct prime factors. The search also finds exact integer solutions that contain a proper prime power and fail in a single term, including a Sylvester-type family; these suggest that there is no simple structural obstruction. The question is left open.
+
+Comments: 7 pages. License: CC BY 4.0. In collaboration with Claude (Anthropic), an AI system. Code: https://github.com/LaTeX1729/giuga-numbers

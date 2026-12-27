@@ -1,0 +1,473 @@
+% !TeX program = lualatex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+% Heavier Computer Modern (New Computer Modern Book) when installed;
+% otherwise fall back to Latin Modern.
+\IfFontExistsTF{NewCM10-Book.otf}
+  {\usepackage[default]{fontsetup}}
+  {\usepackage{unicode-math}}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Trivial spectral coefficients and Giuga numbers:\\
+must $n$ be squarefree?}
+\author{Walter A. Kehowski, PhD, Retd\\[6pt]
+  \normalsize in collaboration with Claude (Anthropic), an AI system}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The spectral basis of the ring of integers modulo $n$ consists of the
+primitive idempotents $s_i=a_ih_i$, where $h_i$ is $n$ divided by the $i$th
+prime-power component of $n$ and $a_i$ is the inverse of $h_i$ modulo that
+component. If every coefficient $a_i$ equals $1$ and $n$ is squarefree, then
+$n$ is a Giuga number, and conversely. This note asks whether the condition
+``every $a_i$ equals $1$'' forces $n$ to be squarefree. Neither a proof nor a
+counterexample is found. The condition is shown to be equivalent to a Giuga
+sequence whose terms are pairwise coprime prime powers, and an exhaustive
+computer search shows that a non-squarefree example must have at least nine
+distinct prime factors. The search also finds exact integer solutions that
+contain a proper prime power and fail in a single term, including a
+Sylvester-type family; these suggest that there is no simple structural
+obstruction. The question is left open.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Giuga number, Giuga sequence, spectral basis,
+idempotent, Egyptian fraction, prime power.\\
+\textbf{MSC 2020:} 11A07, 11D68, 11Y50.
+
+\section{Introduction}
+
+Let $n=p_1^{e_1}\cdots p_k^{e_k}$ with $k\ge2$, and put
+\[
+  q_i=p_i^{e_i},\qquad h_i=\frac{n}{q_i},\qquad
+  a_i\equiv h_i^{-1}\pmod{q_i},\quad 1\le a_i<q_i,\qquad s_i=a_ih_i .
+\]
+The residues $s_1,\dots,s_k$ are the primitive idempotents of $\Z_n$: they
+satisfy $s_i^2\equiv s_i$, $s_is_j\equiv0$ for $i\ne j$, and
+$s_1+\dots+s_k\equiv1\pmod n$. Following Sobczyk~\cite{Sobczyk} they are
+called the \emph{spectral basis} of $\Z_n$; see also~\cite{Kehowski}.
+
+A \emph{Giuga number} is a composite $n$ such that $p\mid n/p-1$ for every
+prime $p\mid n$ \cite{Giuga,BBBG}. Giuga numbers are squarefree, and twelve
+are listed in~\cite{OEIS}, the smallest being $30$, $858$ and $1722$.
+
+If $n$ is squarefree, then $a_i=1$ for all $i$ says exactly that
+$p_i\mid n/p_i-1$ for all $i$, so $n$ is a Giuga number; in the language of
+idempotents this characterisation is given by L\'opez~\cite{Lopez}. This note
+considers the converse direction without the squarefree hypothesis.
+
+\begin{question}\label{q:main}
+If $a_i=1$ for all $i$, is $n$ necessarily squarefree (and therefore a Giuga
+number)?
+\end{question}
+
+The results are as follows.
+\begin{itemize}
+  \item The hypothesis is equivalent to
+        $\sum_i 1/q_i-1/n\in\mathbb{N}$, that is, to
+        $\{q_1,\dots,q_k\}$ being a Giuga sequence in the sense
+        of~\cite{BBBG} (Lemma~\ref{lem:sum}).
+  \item A non-squarefree $n$ with all $a_i=1$ has at least nine distinct
+        prime factors (Proposition~\ref{prop:nine-factors}). This rests on an
+        exhaustive computer search for $k\le8$.
+  \item For $k=9$ only a partial search was carried out
+        (Proposition~\ref{prop:nine}).
+  \item Exact integer solutions exist that contain a proper prime power and
+        fail to be prime-power solutions in a single term
+        (Section~\ref{sec:near}).
+\end{itemize}
+Question~\ref{q:main} remains open.
+
+\paragraph{Related work.}
+Machacek~\cite{Machacek} defines \emph{prime power Giuga numbers} by the
+condition $\sum_{p^j\mid n}1/p^j-1/n\in\mathbb{N}$, the sum being over
+\emph{all} prime-power divisors of $n$. That condition differs from the one
+studied here, where only the full components $q_i=p_i^{e_i}$ (the unitary
+prime-power divisors) appear. The two agree for squarefree $n$ and differ
+otherwise: for example $12$ is a prime power Giuga number, since
+$\tfrac12+\tfrac14+\tfrac13-\tfrac1{12}=1$, whereas
+$\tfrac14+\tfrac13-\tfrac1{12}=\tfrac12$. Non-squarefree prime power Giuga
+numbers are plentiful~\cite{Machacek}; for the unitary condition none is
+known. I am not aware of earlier work on the unitary condition.
+
+\section{The condition}
+
+The hypothesis $a_i=1$ for all $i$ says
+\begin{equation}\label{eq:G}
+  \frac{n}{q_i}\equiv 1 \pmod{q_i}\qquad (1\le i\le k).
+\end{equation}
+
+\begin{lemma}\label{lem:sum}
+Let $x_1,\dots,x_k>1$ be pairwise coprime integers with product $n$. The
+following are equivalent:
+\begin{enumerate}
+  \item $x_i \mid n/x_i-1$ for every $i$;
+  \item $\displaystyle\sum_{i=1}^k \frac{n}{x_i}\equiv 1\pmod n$;
+  \item $\displaystyle\sum_{i=1}^k\frac1{x_i}-\frac1n$ is an integer.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Statements (2) and (3) are the same. Modulo $x_i$ every term $n/x_j$ with
+$j\ne i$ vanishes, so $\sum_j n/x_j-1\equiv n/x_i-1\pmod{x_i}$. Since the
+$x_i$ are pairwise coprime, the sum is $\equiv1\pmod n$ exactly when it is
+$\equiv 1$ modulo each $x_i$.
+\end{proof}
+
+In terms of the spectral basis, (2) is the identity $\sum_i s_i\equiv1$ with
+$s_i=h_i$. For $k\ge2$ the integer in (3) is positive.
+
+\begin{remark}
+For a Giuga number, squarefreeness is a consequence of the definition:
+$p\mid n/p-1$ forces $p\nmid n/p$. The same step applied to \eqref{eq:G}
+gives only $\gcd(q_i,n/q_i)=1$, which holds by construction. The usual
+argument therefore yields nothing here.
+\end{remark}
+
+\begin{remark}
+A finite set $\{x_1,\dots,x_k\}$ of integers satisfying
+Lemma~\ref{lem:sum}(1) is a \emph{Giuga sequence}~\cite{BBBG}. Giuga
+sequences with composite terms exist; for example
+\[
+  \{2,3,7,43,1805\},\qquad 1805=5\cdot19^2 ,
+\]
+satisfies $\tfrac12+\tfrac13+\tfrac17+\tfrac1{43}+\tfrac1{1805}
+-\tfrac1{2\cdot3\cdot7\cdot43\cdot1805}=1$. Question~\ref{q:main} asks
+whether there is a Giuga sequence all of whose terms are prime powers, at
+least one of them a proper prime power. The defining equation does not
+distinguish primes from prime powers, so a proof of squarefreeness would have
+to use the prime-power structure in an essential way.
+\end{remark}
+
+\section{Elementary restrictions}
+
+\begin{proposition}\label{prop:small}
+Suppose \eqref{eq:G} holds with $k\ge2$. Then
+\begin{enumerate}
+  \item $k\ge 3$;
+  \item if $\sum_i 1/q_i-1/n\ge 2$, then $k\ge 59$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $k=2$, $q_1\mid q_2-1$ and $q_2\mid q_1-1$ give $q_1<q_2<q_1$.
+
+(2) The $q_i$ are powers of distinct primes, so
+$\sum_i 1/q_i\le\sum_{j\le k}1/\pi_j$, where $\pi_j$ is the $j$th prime. The
+partial sums of $\sum 1/\pi_j$ first exceed $2$ at $\pi_{59}=277$.
+\end{proof}
+
+For $k=1$ the spectral basis of $\Z_{p^e}$ is $\{1\}$, so the question is
+meaningful only for $k\ge2$.
+
+The main case is therefore
+\begin{equation}\label{eq:one}
+  \sum_{i=1}^k\frac1{x_i}-\frac1{x_1\cdots x_k}=1,\qquad x_1<x_2<\dots<x_k .
+\end{equation}
+
+\section{Search method}
+
+\begin{lemma}\label{lem:search}
+Let $x_1<\dots<x_k$ be pairwise coprime integers greater than $1$ satisfying
+\eqref{eq:one}. For $0\le j<k$ put $P_j=x_1\cdots x_j$ and
+$1-\sum_{i\le j}1/x_i=d_j/P_j$. Then
+\begin{enumerate}
+  \item $d_j$ is a positive integer coprime to $P_j$, and
+        $d_{j+1}=d_jx_{j+1}-P_j$;
+  \item for $j+1<k$ the next term satisfies
+        \[\frac{P_j}{d_j}<x_{j+1}<\frac{(k-j)\,P_j}{d_j};\]
+  \item with $P=P_{k-2}$ and $d=d_{k-2}$, the last two terms $a=x_{k-1}$ and
+        $b=x_k$ satisfy
+        \[(da-P)(db-P)=P^2-d .\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is a direct computation. For (2), let $n=x_1\cdots x_k$. The $m=k-j$
+remaining terms have reciprocal sum $d_j/P_j+1/n>d_j/P_j$, and that sum is at
+most $m/x_{j+1}$; this gives the upper bound. If $1/x_{j+1}\ge d_j/P_j$, the
+later terms would have reciprocal sum at most $1/n$, which is impossible
+because each of them is less than $n$; this gives the lower bound. For (3),
+equation \eqref{eq:one} reads $P(a+b)-1=dab$, and expanding $(da-P)(db-P)$
+gives $P^2-d$.
+\end{proof}
+
+The search enumerates all prefixes $x_1<\dots<x_{k-2}$ of pairwise coprime
+prime powers within the bounds of Lemma~\ref{lem:search}(2). For each prefix
+the pairs $(a,b)$ are found from Lemma~\ref{lem:search}(3): by running over
+the admissible values of $a$ when that range is short, and otherwise by
+factoring $P^2-d$ and running over its divisors $f\equiv -P\pmod d$. Every
+integer solution found is then checked in exact arithmetic for equation
+\eqref{eq:one}, for pairwise coprimality, and for whether $a$ and $b$ are
+prime powers.
+
+Two programs were used; both are available in the repository given under
+``Code availability'' below.
+\begin{itemize}
+  \item \texttt{giuga\_enum.c} enumerates the prefixes, using 128-bit integer
+        arithmetic and Miller--Rabin tests, and writes out the numbers
+        $P^2-d$ to be factored. Factoring was done with GNU \texttt{factor}.
+  \item \texttt{giuga\_verify.py} is an independent implementation. It
+        re-enumerates the prefixes from a sieve of prime powers in Python
+        integer arithmetic, and accepts a factorisation only after
+        multiplying it out and proving each factor prime (deterministic
+        Miller--Rabin below $3.3\times10^{24}$, a Lucas $n-1$ proof above).
+\end{itemize}
+The two programs produced identical prefix counts, and all results below are
+those of the second program.
+
+\paragraph{Validation.}
+With the prime-power restriction removed, the second program finds $1$, $2$,
+$3$, $17$ and $27$ Giuga sequences of lengths $3$, $4$, $5$, $6$ and $7$ with
+value $1$ in \eqref{eq:one}. These are the counts reported in~\cite{BBBG}, as
+quoted in~\cite{MathWorld}.
+
+\section{Results}
+
+\begin{proposition}[computational]\label{prop:search}
+For $3\le k\le 8$, every solution of \eqref{eq:one} in pairwise coprime prime
+powers consists of primes. The complete list is Table~\ref{tab:sol}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & $\{q_1,\dots,q_k\}$ & $n$\\
+\midrule
+3 & $2,3,5$ & 30\\
+4 & $2,3,7,41$ & 1722\\
+  & $2,3,11,13$ & 858\\
+5 & $2,3,11,17,59$ & 66198\\
+6 & $2,3,7,43,3041,4447$ & 24423128562\\
+  & $2,3,11,23,31,47057$ & 2214408306\\
+7 & $2,3,7,59,163,1381,775807$ & 432749205173838\\
+  & $2,3,7,71,103,61559,29133437$ & 550843391309130318\\
+  & $2,3,7,71,103,67213,713863$ & 14737133470010574\\
+8 & $2,3,7,43,1831,138683,2861051,1456230512169437$
+  & 1910667181420507984555759916338506\\
+  & $2,3,11,23,31,47059,2259696349,110725121051$
+  & 554079914617070801288578559178\\
+  & $2,3,11,23,31,47137,28282147,3892535183$
+  & 244197000982499715087866346\\
+\bottomrule
+\end{tabular}
+\caption{All solutions of \eqref{eq:one} in pairwise coprime prime powers,
+$3\le k\le8$. All are squarefree.}\label{tab:sol}
+\end{table}
+
+The twelve values of $n$ in Table~\ref{tab:sol} are exactly the twelve Giuga
+numbers listed in~\cite{OEIS}.
+
+For $k=8$ there are $854{,}029$ prefixes of length $6$. Of these, $223{,}256$
+were settled by direct enumeration of $a$ and $630{,}509$ by factoring
+$P^2-d$, which is below $10^{30}$ in every case; the remaining $264$ have an
+empty range for $a$. The factorisations involved $4344$ prime factors above
+$3.3\times10^{24}$, each certified by a Lucas proof.
+
+\begin{proposition}[computational, partial]\label{prop:nine}
+For $k=9$ there is no solution of \eqref{eq:one} in pairwise coprime prime
+powers in which one of the four smallest terms $x_1,\dots,x_4$ is a proper
+prime power.
+\end{proposition}
+
+Proposition~\ref{prop:nine} is much weaker than a full search for $k=9$.
+Requiring a proper prime power among the five smallest terms already leads to
+more than $1.7\times10^{7}$ factorisation problems, and the case in which the
+proper prime power is one of the largest terms requires the complete
+enumeration of seven-term prime prefixes, which is the cost of the full
+search for Giuga numbers with nine prime factors. Neither was attempted.
+Apart from Proposition~\ref{prop:nine}, the case $k=9$ is open.
+
+\begin{proposition}\label{prop:nine-factors}
+If $a_i=1$ for all $i$, $k\ge2$, and $n$ is not squarefree, then $n$ has at
+least nine distinct prime factors.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:sum} the integer $\sum_i1/q_i-1/n$ is at least $1$. If it
+is at least $2$, then $k\ge59$ by Proposition~\ref{prop:small}. If it equals
+$1$, then $k\ge9$ by Proposition~\ref{prop:search}.
+\end{proof}
+
+\section{Near misses}\label{sec:near}
+
+The search also records integer solutions of \eqref{eq:one} that fail only
+the prime-power test. Several contain a proper prime power and fail in a
+single term:
+\begin{itemize}
+ \item $\{2,\,3,\,11,\,5^2,\,29,\,1097,\,2753,\,144508961849\}$, where
+   $144508961849=7\cdot9601\cdot2150207$;
+ \item $\{2,\,3,\,11,\,5^2,\,29,\,1097,\,2753,\,144508961851,\,
+     20882840055109264384349\}$, where the last term is
+   $19\cdot199\cdot12179821\cdot453463127549$;
+ \item $\{2,\,5,\,7,\,3^2,\,23,\,821,\,1109,\,2311,\,968993\}$, where
+   $968993=37\cdot26189$.
+\end{itemize}
+Each is a Giuga sequence of pairwise coprime integers in which every term but
+the last is a prime power. In the second, eight of the nine terms are prime
+powers ($144508961851$ is prime) and only the last fails. Examples
+containing $2^2$ also occur, for instance
+\[\{3,\,2^2,\,5,\,7,\,17,\,113,\,163,\,690497,\,51764479\},\]
+where the last two terms are composite
+($690497=823\cdot839$ and $51764479=13\cdot3981883$).
+
+These sequences satisfy \eqref{eq:one} exactly, so there is no numerical
+error to report. One measure of closeness is the distance from the failing
+term $c$ to the nearest prime power, given in Table~\ref{tab:near}. In every
+case the nearest prime power is a prime.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrl@{}}
+\toprule
+Near miss & $n$ & failing term $c$ & nearest & gap & rel.\ gap\\
+\midrule
+$\{2,3,11,5^2,29,1097,2753,c\}$ & $2.0883\times10^{22}$
+  & $1.4451\times10^{11}$ & $c+2$ & $2$ & $1.38\times10^{-11}$\\
+$\{2,3,11,5^2,29,1097,2753,144508961851,c\}$ & $4.3609\times10^{44}$
+  & $2.0883\times10^{22}$ & $c+2$ & $2$ & $9.58\times10^{-23}$\\
+$\{2,5,7,3^2,23,821,1109,2311,c\}$ & $2.9544\times10^{19}$
+  & $9.6899\times10^{5}$ & $c+18$ & $18$ & $1.86\times10^{-5}$\\
+$\{3,2^2,5,7,17,113,163,c_1,c_2\}$ & $4.7006\times10^{21}$
+  & $c_1=6.9050\times10^{5}$ & $c_1-4$ & $4$ & $5.79\times10^{-6}$\\
+ & & $c_2=5.1764\times10^{7}$ & $c_2+18$ & $18$ & $3.48\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\caption{Distance from each failing term to the nearest prime power
+(column ``nearest''). The relative gap is $|\text{gap}|/c$.}\label{tab:near}
+\end{table}
+
+The gap is not a perturbation that can be applied: replacing $c$ by the
+nearby prime destroys \eqref{eq:one}. Table~\ref{tab:near} shows only that
+prime powers are locally available.
+
+\begin{proposition}\label{prop:family}
+Let $x_1<\dots<x_j$ be pairwise coprime integers greater than $1$ with product
+$P$ and $\sum_{i\le j}1/x_i=1-1/P$. Then each of the following is a Giuga
+sequence satisfying \eqref{eq:one}:
+\begin{enumerate}
+  \item $\{x_1,\dots,x_j,\;P-1\}$;
+  \item $\{x_1,\dots,x_j,\;P+1,\;P^2+P-1\}$;
+  \item $\{x_1,\dots,x_j,\;2P-1,\;2P+1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\tfrac1{P-1}-\tfrac1{P(P-1)}=\tfrac1P$. For (2) and (3), the hypothesis
+is $d=1$ in Lemma~\ref{lem:search}, and reversing the computation in part (3)
+of that lemma shows that $a<b$ complete the sequence exactly when
+$(a-P)(b-P)=P^2-1$. The factorisations $1\cdot(P^2-1)$ and $(P-1)(P+1)$ give
+the two pairs.
+\end{proof}
+
+This is the mechanism of Sylvester's sequence $2,3,7,43,1807,\dots$. The
+first two rows of Table~\ref{tab:near} are instances of it, with
+\[
+  P=2\cdot3\cdot11\cdot5^2\cdot29\cdot1097\cdot2753=144508961850 ,
+\]
+a prefix that contains $5^2$. Row~1 is $P-1=144508961849$ (composite), and
+row~2 is the pair $(P+1,\,P^2+P-1)$, in which $P+1$ is prime and
+$P^2+P-1=20882840055109264384349$ is composite. The pair
+$(2P-1,\,2P+1)=(289017923699,\,289017923701)$ has both terms composite. The
+gaps of $2$ in those rows are therefore structural.
+
+Proposition~\ref{prop:family} gives a concrete route to a counterexample:
+a prefix of pairwise coprime prime powers, not all prime, with reciprocal sum
+$1-1/P$, for which $P-1$ is a prime power, or for which both members of one
+of the two pairs are prime powers.
+
+\section{Conclusion}
+
+What is established:
+\begin{itemize}
+  \item for squarefree $n$, all $a_i=1$ if and only if $n$ is a Giuga
+        number;
+  \item the standard squarefreeness argument for Giuga numbers does not
+        transfer to prime-power components;
+  \item no non-squarefree example exists with $k\le8$, nor with $k=9$ and a
+        proper prime power among the four smallest components (computer
+        search);
+  \item near misses exist, including a Sylvester-type family.
+\end{itemize}
+The near misses show that a proper prime power can occur in a Giuga sequence
+whose other terms are almost all prime powers; what fails is that the final
+cofactor is not a prime power. Heuristically, non-squarefree examples should
+be rarer than Giuga numbers, roughly by the density of proper prime powers
+among integers of the relevant size, but this is not a proof that none
+exist. Question~\ref{q:main} is open.
+
+\section*{Statement on the use of AI}
+
+This paper was prepared in collaboration with Claude (Anthropic), an AI
+system, which is credited on the title page as a collaborator and not as an
+author. The question is the author's. Claude proposed the reformulation as a
+Giuga sequence, wrote the search and verification programs, ran the
+computations, and drafted the text. The author has checked the proofs and the
+statements of the computational results, and is responsible for the content.
+
+\section*{Code availability}
+
+The programs \texttt{giuga\_enum.c} and \texttt{giuga\_verify.py}, the
+commands used to run them, and the \LaTeX{} source of this paper are
+available at \url{https://github.com/LaTeX1729/giuga-numbers}. On a two-core
+machine the $k=8$ run took about $7$ seconds for the enumeration, $15$
+minutes for the factoring and $3$ minutes for the verification.
+
+\section*{Licence}
+
+\copyright\ 2026 Walter A. Kehowski. This work is licensed under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0).
+
+\begin{thebibliography}{9}
+\bibitem{BBBG}
+D.~Borwein, J.~M.~Borwein, P.~B.~Borwein and R.~Girgensohn,
+Giuga's conjecture on primality,
+\emph{Amer.\ Math.\ Monthly} \textbf{103} (1996), 40--50.
+\bibitem{Giuga}
+G.~Giuga,
+Su una presumibile propriet\`a caratteristica dei numeri primi,
+\emph{Ist.\ Lombardo Sci.\ Lett.\ Rend.\ A} \textbf{83} (1950), 511--528.
+\bibitem{Kehowski}
+W.~A.~Kehowski,
+Power spectral Pythagorean numbers,
+viXra:2601.0133 (2026).
+\bibitem{Lopez}
+M.~\'A.~L\'opez,
+Idempotence in Carmichael and Giuga numbers and its application to the
+Agoh--Giuga conjecture,
+arXiv:2610.09129.
+\bibitem{Machacek}
+J.~Machacek,
+Egyptian fractions and prime power divisors,
+\emph{J.\ Integer Seq.} \textbf{21} (2018), Article 18.3.7.
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences}, sequence A007850
+(Giuga numbers), \url{https://oeis.org/A007850}.
+\bibitem{Sobczyk}
+G.~Sobczyk,
+The missing spectral basis in algebra and number theory,
+\emph{Amer.\ Math.\ Monthly} \textbf{108} (2001), 336--346.
+\bibitem{MathWorld}
+E.~W.~Weisstein,
+Giuga sequence,
+\emph{Eric Weisstein's World of Mathematics} (1999 archive),
+\url{https://archive.lib.msu.edu/crcmath/math/math/g/g175.htm}.
+\end{thebibliography}
+
+\end{document}

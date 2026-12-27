@@ -1,0 +1,16 @@
+# compiled programs
+giuga_enum
+*.o
+*.exe
+# intermediate search data
+N[0-9]*
+F[0-9]*
+cand[0-9]*
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
