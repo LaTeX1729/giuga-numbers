@@ -234,19 +234,37 @@ def main():
             continue
         good.append(s)
     nproved = prove_primes(big)
-    print(f"mode={mode} k={K} req={REQ}: prefixes={len(prefixes)} "
-          f"direct={n_direct} factored={n_fact} "
-          f"largest prime factor={max_factor}; "
-          f"Lucas primality proofs for factors >= {DET_LIMIT}: {nproved}")
-    print(f"  pairwise coprime integer solutions: {len(good)}")
-    if mode == "pp":
-        for s in sorted(good):
-            t = [pp_type(x) for x in s]
-            if 0 not in t:
-                print("  PRIME-POWER SOLUTION", "NON-SQUAREFREE" if 2 in t else "squarefree", s)
-            elif 2 in t:
-                bad = [x for x, y in zip(s, t) if y == 0]
-                print("  near miss", s, "composite non-prime-power terms:", bad)
-
+    what = "arbitrary pairwise coprime integers" if mode == "int" else "prime-power terms"
+    if REQ:
+        what += f", proper prime power among the {REQ} smallest"
+    print(f"k = {K}  ({what})")
+    print(f"  prefixes of length {K - 2} examined : {n_direct + n_fact}"
+          f"  ({n_direct} by direct enumeration, {n_fact} by factoring)")
+    if n_fact:
+        print(f"  largest prime factor met       : {max_factor}")
+        print(f"  Lucas primality proofs         : {nproved}")
+    if mode == "int":
+        print(f"  Giuga sequences found          : {len(good)}")
+        return
+    full, near = [], []
+    for s in sorted(good):
+        t = [pp_type(x) for x in s]
+        if 0 not in t:
+            full.append((s, 2 in t))
+        elif 2 in t:
+            near.append((s, [x for x, y in zip(s, t) if y == 0]))
+    print(f"  integer solutions (last two terms unrestricted): {len(good)}")
+    print(f"  prime-power solutions          : {len(full)}")
+    for s, proper in full:
+        n = 1
+        for x in s:
+            n *= x
+        tag = "NOT SQUAREFREE" if proper else "squarefree"
+        print(f"    {tag}: {s}  n = {n}")
+    print(f"  NON-SQUAREFREE prime-power solutions: {sum(1 for _, p in full if p)}")
+    if near:
+        print(f"  near misses (contain a proper prime power; composite terms listed after '|'): {len(near)}")
+        for s, bad in near:
+            print(f"    {s} | {bad}")
 
 main()

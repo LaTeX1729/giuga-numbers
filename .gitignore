@@ -1,11 +1,5 @@
-# compiled programs
-giuga_enum
-*.o
-*.exe
-# intermediate search data
-N[0-9]*
-F[0-9]*
-cand[0-9]*
+# working directory of reproduce.sh (regenerated data and a locally built binary)
+out/
 # LaTeX build files
 *.aux
 *.log

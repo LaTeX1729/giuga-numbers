@@ -1,0 +1,13 @@
+k = 8  (prime-power terms)
+  prefixes of length 6 examined : 853765  (223256 by direct enumeration, 630509 by factoring)
+  largest prime factor met       : 41077765459935341737841027
+  Lucas primality proofs         : 4344
+  integer solutions (last two terms unrestricted): 33
+  prime-power solutions          : 3
+    squarefree: [2, 3, 7, 43, 1831, 138683, 2861051, 1456230512169437]  n = 1910667181420507984555759916338506
+    squarefree: [2, 3, 11, 23, 31, 47059, 2259696349, 110725121051]  n = 554079914617070801288578559178
+    squarefree: [2, 3, 11, 23, 31, 47137, 28282147, 3892535183]  n = 244197000982499715087866346
+  NON-SQUAREFREE prime-power solutions: 0
+  near misses (contain a proper prime power; composite terms listed after '|'): 2
+    [2, 3, 11, 25, 29, 1097, 2753, 144508961849] | [144508961849]
+    [2, 3, 13, 25, 29, 67, 2981, 11294561849] | [2981, 11294561849]

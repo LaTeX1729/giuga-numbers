@@ -55,7 +55,18 @@ static void rec0(int n,u128 P,u128 d,int m,int has){ // n chosen, m remaining
     nx++; seq[n]=x; rec0(n+1,P*x,d*x-P,m-1,has||t==2);
   }
 }
-int main(int c,char**v){if(getenv("REQ"))REQ=atoi(getenv("REQ"));K=atoi(v[1]); if(c>2)T=strtoull(v[2],0,10);
+static void usage(void){fprintf(stderr,
+"usage: giuga_enum K [T [NFILE [CANDFILE]]]\n"
+"  K         number of terms (prime-power components), e.g. 8\n"
+"  T         a-ranges up to this length are solved directly (default 4000)\n"
+"  NFILE     output: one line \"N P d x1 x2 ...\" per prefix that needs N = P^2-d factored\n"
+"            (use - to only count)\n"
+"  CANDFILE  output: integer solutions found directly (default: stdout)\n"
+"environment:\n"
+"  REQ=r     only prefixes with a proper prime power among the r smallest terms\n"
+"example:  ./giuga_enum 8 4000 N8 cand8\n");}
+int main(int c,char**v){if(c<2||atoi(v[1])<3){usage();return 2;}
+  if(getenv("REQ"))REQ=atoi(getenv("REQ"));K=atoi(v[1]); if(c>2)T=strtoull(v[2],0,10);
   // optional fixed first elements: v[5..]
   fN=(c>3&&v[3][0]!='-')?fopen(v[3],"w"):NULL; fC=(c>4)?fopen(v[4],"w"):stdout;
   int n=0;u128 P=1,d=1;
