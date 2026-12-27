@@ -2,7 +2,7 @@
 # Reproduce the computations of the paper and compare them with expected/.
 #
 #   ./reproduce.sh quick   validation only: all lengths k <= 7       (seconds)
-#   ./reproduce.sh k8      the complete search for k = 8             (about 5 minutes)
+#   ./reproduce.sh k8      the complete search for k = 8             (about 10 minutes)
 #   ./reproduce.sh k9      the partial search for k = 9              (about 5 minutes)
 #   ./reproduce.sh all     everything above
 #
