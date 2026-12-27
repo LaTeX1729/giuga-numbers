@@ -1,0 +1,53 @@
+k = 3  (arbitrary pairwise coprime integers)
+  prefixes of length 1 examined : 1  (1 by direct enumeration, 0 by factoring)
+  Giuga sequences found          : 1
+k = 4  (arbitrary pairwise coprime integers)
+  prefixes of length 2 examined : 2  (2 by direct enumeration, 0 by factoring)
+  Giuga sequences found          : 2
+k = 5  (arbitrary pairwise coprime integers)
+  prefixes of length 3 examined : 7  (7 by direct enumeration, 0 by factoring)
+  Giuga sequences found          : 3
+k = 6  (arbitrary pairwise coprime integers)
+  prefixes of length 4 examined : 55  (55 by direct enumeration, 0 by factoring)
+  Giuga sequences found          : 17
+k = 7  (arbitrary pairwise coprime integers)
+  prefixes of length 5 examined : 2656  (2214 by direct enumeration, 442 by factoring)
+  largest prime factor met       : 34897681944011
+  Lucas primality proofs         : 0
+  Giuga sequences found          : 27
+k = 3  (prime-power terms)
+  prefixes of length 1 examined : 1  (1 by direct enumeration, 0 by factoring)
+  integer solutions (last two terms unrestricted): 1
+  prime-power solutions          : 1
+    squarefree: [2, 3, 5]  n = 30
+  NON-SQUAREFREE prime-power solutions: 0
+k = 4  (prime-power terms)
+  prefixes of length 2 examined : 2  (2 by direct enumeration, 0 by factoring)
+  integer solutions (last two terms unrestricted): 2
+  prime-power solutions          : 2
+    squarefree: [2, 3, 7, 41]  n = 1722
+    squarefree: [2, 3, 11, 13]  n = 858
+  NON-SQUAREFREE prime-power solutions: 0
+k = 5  (prime-power terms)
+  prefixes of length 3 examined : 7  (7 by direct enumeration, 0 by factoring)
+  integer solutions (last two terms unrestricted): 3
+  prime-power solutions          : 1
+    squarefree: [2, 3, 11, 17, 59]  n = 66198
+  NON-SQUAREFREE prime-power solutions: 0
+k = 6  (prime-power terms)
+  prefixes of length 4 examined : 49  (49 by direct enumeration, 0 by factoring)
+  integer solutions (last two terms unrestricted): 17
+  prime-power solutions          : 2
+    squarefree: [2, 3, 7, 43, 3041, 4447]  n = 24423128562
+    squarefree: [2, 3, 11, 23, 31, 47057]  n = 2214408306
+  NON-SQUAREFREE prime-power solutions: 0
+k = 7  (prime-power terms)
+  prefixes of length 5 examined : 1451  (1248 by direct enumeration, 203 by factoring)
+  largest prime factor met       : 34897681944011
+  Lucas primality proofs         : 0
+  integer solutions (last two terms unrestricted): 15
+  prime-power solutions          : 3
+    squarefree: [2, 3, 7, 59, 163, 1381, 775807]  n = 432749205173838
+    squarefree: [2, 3, 7, 71, 103, 61559, 29133437]  n = 550843391309130318
+    squarefree: [2, 3, 7, 71, 103, 67213, 713863]  n = 14737133470010574
+  NON-SQUAREFREE prime-power solutions: 0

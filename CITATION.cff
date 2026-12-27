@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Trivial spectral coefficients and Giuga numbers: must n be squarefree?"
+authors:
+  - family-names: Kehowski
+    given-names: Walter A.
+date-released: 2026-12-27
+url: "https://github.com/LaTeX1729/giuga-numbers"
+license: CC-BY-4.0
+keywords:
+  - Giuga number
+  - Giuga sequence
+  - spectral basis
+  - idempotent
+  - Egyptian fraction
